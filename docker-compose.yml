@@ -1,0 +1,31 @@
+services:
+  evil-pinggy:
+    build: .
+    image: veyronn/evil-pinggy:2.0.0
+    container_name: evil-pinggy
+    init: true
+    environment:
+      PINGGY_MCP_TRANSPORT: streamable-http
+      PINGGY_MCP_HOST: 0.0.0.0
+      PINGGY_MCP_PORT: "8799"
+      PINGGY_MCP_STATE_DIR: /state
+      PINGGY_MCP_ALLOWED_HOSTS: "evil-pinggy:8799,evil-pinggy:*,pinggy-redteam:8799,pinggy-redteam:*"
+      # Uncomment to require "Authorization: Bearer <token>" on /mcp:
+      # PINGGY_MCP_HTTP_TOKEN_FILE: /run/secrets/http_token
+      # Uncomment for Pinggy Pro tunnels:
+      # PINGGY_MCP_TOKEN_FILE: /run/secrets/pinggy_token
+    volumes:
+      - evil-pinggy-state:/state
+    ports:
+      - "127.0.0.1:8799:8799"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  evil-pinggy-state:

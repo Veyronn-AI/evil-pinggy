@@ -1,0 +1,16 @@
+.venv
+.git
+.github
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+dist
+build
+data
+tests
+scripts
+assets
+docs
+Makefile
+docker-compose.yml

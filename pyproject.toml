@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evil-pinggy"
+version = "2.0.0"
+description = "Evil Pinggy: MCP server giving AI red-team agents self-healing Pinggy tunnels, reverse shells, SOCKS5 pivots, network recon and reporting on authorized engagements"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Veyronn Technologie" }]
+keywords = [
+  "evil-pinggy",
+  "mcp",
+  "model-context-protocol",
+  "ai-agent",
+  "red-team",
+  "red-teaming",
+  "pinggy",
+  "reverse-shell",
+  "tunneling",
+  "penetration-testing",
+  "post-exploitation",
+  "pivoting",
+  "socks5",
+  "port-scanner",
+  "network-recon",
+  "c2",
+  "command-and-control",
+  "tunnel",
+  "security-tools",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = ["mcp>=1.9,<2", "uvicorn>=0.30"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "ruff>=0.6"]
+
+[project.scripts]
+evil-pinggy = "evil_pinggy.server:main"
+pinggy-redteam-mcp = "evil_pinggy.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evil_pinggy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["evil_pinggy"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]

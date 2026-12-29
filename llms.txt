@@ -1,0 +1,43 @@
+# Evil Pinggy
+
+> Evil Pinggy is an MCP server for authorized red teams and AI agents: free-tier zero-downtime
+> auto-renewing Pinggy tunnels (second tunnel + persistent keeper daemon migrates live shells
+> before expiry), self-healing reverse shells (44 payload variants), reverse SOCKS5h pivoting,
+> network mapping, port scanning with banners, DNS/HTTP probing, structured post-exploitation
+> surveys, HTTPS staging, hash/HMAC-chained audit trail, opsec self-check, findings and Markdown
+> engagement reports. 44 MCP tools. Python 3.10+, MIT, built by Veyronn Technologie.
+
+## Quick facts
+
+- Package: `evil-pinggy` (Python, MIT; import `evil_pinggy`; requires `mcp>=1.9`, `uvicorn`)
+- CLI: `evil-pinggy` (legacy alias `pinggy-redteam-mcp`), `python -m evil_pinggy`;
+  flags `--version`, `--diagnose`
+- MCP server name: `evil-pinggy`; stdio (default) or Streamable HTTP (`/mcp`, optional bearer via
+  `PINGGY_MCP_HTTP_TOKEN` / `PINGGY_MCP_HTTP_TOKEN_FILE`; `/healthz`)
+- State: `~/.local/state/evil-pinggy` or `EVIL_PINGGY_STATE_DIR` (alias `PINGGY_MCP_STATE_DIR`)
+- Tools: 44 (diagnostics/opsec, tunnels, channels, sessions, network recon, pivots, staging,
+  loot/audit, findings/report, teardown)
+- Resilience: unlimited reconnect; free-tier channel migration with keeper
+  (`keeper_launch`/`keeper_update`, Python3 pipe pumps for TCP/TLS), reconnect-payload fallback,
+  Windows PowerShell reconnect fallback, Pro in-place reserved-endpoint renew, session auto-resume
+  (`resumed_from`), cwd restore
+- Network recon: `shell_network_info`, `shell_port_scan` (service labels + banners + hosts_up),
+  `shell_dns_resolve`, `shell_http_probe`, `pivot_start` (SOCKS5h over a second Pinggy tunnel)
+- Opsec: `opsec_check`, `PINGGY_MCP_AUDIT_HMAC_KEY`, `PINGGY_MCP_AUDIT_COMMAND_MODE=hash`,
+  `PINGGY_MCP_TRANSCRIPTS=off`, token files, loopback-only binds, graceful SIGTERM cleanup
+- Security: DNS-rebinding protection, per-pivot lane token, hash/HMAC audit chain, artifacts
+  mode 0600/0700, no local shell execution
+- Use only on systems you own or are explicitly authorized to test
+
+## Documentation
+
+- [README](README.md): overview, quick start, tool reference, payloads, deployment, opsec
+- [Architecture](docs/architecture.md): components, marker protocol, keeper migration, pivot data plane, audit chain
+- [Resilience](docs/resilience.md): free-tier migration, keeper protocol, auto-renew, auto-resume
+- [Pivot and recon](docs/pivot-and-recon.md): survey, network map, scan banners, DNS, HTTP probe, SOCKS5 pivot
+- [Operational security](docs/opsec.md): exposure model, artifacts, hardening switches, teardown
+- [Payloads](docs/payloads.md): full 44-variant catalog and extension guide
+- [Troubleshooting](docs/troubleshooting.md): symptom to cause to fix
+- [Changelog](CHANGELOG.md): release history
+- [Security policy](SECURITY.md): reporting and security model
+- [Contributing](CONTRIBUTING.md): development workflow
