@@ -148,7 +148,7 @@ primary platform; macOS works for POSIX-target workflows; Windows works for the 
 when `ssh` is on `PATH`.
 
 ```bash
-git clone <your-fork-url> evil-pinggy
+git clone https://github.com/Veyronn-AI/evil-pinggy.git
 cd evil-pinggy
 
 # with uv (recommended)

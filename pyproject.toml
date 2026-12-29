@@ -49,6 +49,12 @@ dependencies = ["mcp>=1.9,<2", "uvicorn>=0.30"]
 [project.optional-dependencies]
 dev = ["pytest>=8.2", "ruff>=0.6"]
 
+[project.urls]
+Homepage = "https://github.com/Veyronn-AI/evil-pinggy"
+Repository = "https://github.com/Veyronn-AI/evil-pinggy"
+Issues = "https://github.com/Veyronn-AI/evil-pinggy/issues"
+Changelog = "https://github.com/Veyronn-AI/evil-pinggy/blob/main/CHANGELOG.md"
+
 [project.scripts]
 evil-pinggy = "evil_pinggy.server:main"
 pinggy-redteam-mcp = "evil_pinggy.server:main"
