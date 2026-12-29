@@ -4,11 +4,12 @@ Evil Pinggy is built so tunnels and shells recover on their own and only stop wh
 asks. This page covers the three layers — tunnel supervisor, channel migration and session
 auto-resume — including the free-tier zero-downtime solution.
 
-## Layer 1 — Tunnel supervisor (never gives up)
+## Layer 1 — Tunnel supervisor
 
 `Tunnel._supervise` (in `tunnels.py`) runs one daemon thread per tunnel:
 
-1. **Infinite reconnect.** With `auto_reconnect=true` (default), the supervisor never gives up:
+1. **Indefinite reconnect.** With `auto_reconnect=true` (default), the supervisor keeps retrying
+   until the tunnel is explicitly stopped:
    - SSH exit → state `reconnecting`, URLs cleared, exponential backoff 1s → 2s → 4s … capped at
      30s (reset to 1s whenever an epoch published an endpoint).
    - Transient spawn failure (`OSError`, `RuntimeError`, etc.) → event `spawn_failed`, state stays

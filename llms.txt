@@ -5,7 +5,7 @@
 > before expiry), self-healing reverse shells (44 payload variants), reverse SOCKS5h pivoting,
 > network mapping, port scanning with banners, DNS/HTTP probing, structured post-exploitation
 > surveys, HTTPS staging, hash/HMAC-chained audit trail, opsec self-check, findings and Markdown
-> engagement reports. 44 MCP tools. Python 3.10+, MIT, built by Veyronn Technologie.
+> engagement reports. 44 MCP tools. Python 3.10+, MIT, built by Veyronn.
 
 ## Quick facts
 

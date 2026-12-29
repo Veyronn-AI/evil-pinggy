@@ -187,7 +187,7 @@ Resilience, pivoting and AI post-exploitation release (40 tools, 44 payload vari
 
 ## [1.0.0] - 2026-12-28
 
-First public release, built and maintained by **Veyronn Technologie**.
+First public release, built and maintained by **Veyronn**.
 
 ### Added
 

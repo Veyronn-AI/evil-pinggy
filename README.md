@@ -1,40 +1,95 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="Evil Pinggy by Veyronn Technologie" width="100%">
+  <img src="assets/banner.svg" alt="Evil Pinggy — Veyronn" width="100%">
 </div>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-4be8a8.svg"></a>
-  <a href="pyproject.toml"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776ab.svg"></a>
-  <img alt="MCP 1.x" src="https://img.shields.io/badge/MCP-1.x-ff5f56.svg">
-  <img alt="Tools: 44" src="https://img.shields.io/badge/tools-44-ffc857.svg">
-  <img alt="Payloads: 44" src="https://img.shields.io/badge/payloads-44-4be8a8.svg">
-  <img alt="Free tier: zero-downtime migration" src="https://img.shields.io/badge/free%20tier-zero--downtime%20migration-67d8f2.svg">
-  <a href="Dockerfile"><img alt="Docker ready" src="https://img.shields.io/badge/Docker-ready-2496ed.svg"></a>
-  <a href="tests"><img alt="Tests: pytest" src="https://img.shields.io/badge/tests-pytest-4be8a8.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-9BEFD4?style=flat-square&labelColor=0A0A0B"></a>
+  <a href="pyproject.toml"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-9CCBFF?style=flat-square&labelColor=0A0A0B"></a>
+  <img alt="MCP 1.x" src="https://img.shields.io/badge/MCP-1.x-C3B1FF?style=flat-square&labelColor=0A0A0B">
+  <a href="Dockerfile"><img alt="Docker" src="https://img.shields.io/badge/docker-ready-FFC9A3?style=flat-square&labelColor=0A0A0B"></a>
+  <a href="tests"><img alt="Tests: pytest" src="https://img.shields.io/badge/tests-pytest-FF9FCB?style=flat-square&labelColor=0A0A0B"></a>
 </p>
 
-**Evil Pinggy** turns [Pinggy](https://pinggy.io/) tunnels into a complete AI-driven red-team
-arsenal over MCP: **free-tier reverse shells that survive endpoint rotation**, unlimited tunnel
-self-healing, a reverse SOCKS5h pivot, internal network mapping, port scanning with banners,
-target-side DNS and HTTP probing, structured post-exploitation surveys, validated file movement,
-HTTPS staging, hash-chained (optionally HMAC-keyed) auditing, an opsec self-check, findings and
-Markdown engagement reports — all without leaving the agent chat.
+**Evil Pinggy** is an MCP server for authorized penetration tests and red-team engagements. It gives
+an agent — or the operator driving one — the working parts of an engagement: Pinggy tunnels,
+reverse shells that survive free-tier endpoint rotation, a SOCKS5 pivot, network reconnaissance,
+file transfer and staging, a verifiable audit trail, and an engagement report.
 
-Built and maintained by **Veyronn Technologie**.
+Built by [Veyronn](https://veyronn.com.br), a Brazilian pentest company led by OSCP and CRTP
+specialists.
 
 > [!WARNING]
-> Use this project only against systems you own or are explicitly authorized to test.
-> You are responsible for complying with the law and the rules of your engagement.
+> Use only against systems you own or are explicitly authorized to test. You are responsible for
+> complying with the law and the rules of engagement.
+
+---
+
+## Install
+
+Requirements: Python 3.10+, `git`, an OpenSSH client (`ssh`) and OpenSSL (TLS transport).
+
+### Manual
+
+```bash
+git clone https://github.com/Veyronn-AI/evil-pinggy.git
+cd evil-pinggy
+uv venv --allow-existing .venv
+uv pip install --python .venv/bin/python -e .
+.venv/bin/evil-pinggy --diagnose
+```
+
+Without `uv`: `python3 -m venv .venv && .venv/bin/pip install -e .` works the same way. Linux is
+the primary platform; macOS works for POSIX-target workflows; on Windows the server runs when
+`ssh` is on `PATH`.
+
+`--diagnose` prints JSON and exits `0` when healthy, `1` when degraded:
+
+```json
+{
+  "ok": true,
+  "version": "2.0.0",
+  "server_name": "evil-pinggy",
+  "ssh_path": "/usr/bin/ssh",
+  "openssl_path": "/usr/bin/openssl",
+  "outbound_pinggy_443": true,
+  "state_writable": true,
+  "default_token_configured": false,
+  "transcripts_enabled": true
+}
+```
+
+`evil-pinggy` and the legacy alias `pinggy-redteam-mcp` point to the same entry point; the module
+runs via `python -m evil_pinggy`. Export `EVIL_PINGGY_STATE_DIR` (or legacy
+`PINGGY_MCP_STATE_DIR`) to relocate state.
+
+### Let an AI agent install it
+
+Paste this prompt into Claude Code, Codex, opencode, Cursor or any agent with shell access. Fill in
+the client name in step 4.
+
+```text
+Install the Evil Pinggy MCP server from https://github.com/Veyronn-AI/evil-pinggy on this machine and register it with my MCP client.
+
+1. Check prerequisites: Python 3.10+, git, ssh and openssl on PATH, and outbound TCP/443 to free.pinggy.io. If something is missing, tell me before installing anything system-wide.
+2. Clone the repository into a directory you choose (default: ~/tools/evil-pinggy) and install it in a virtualenv:
+   uv venv --allow-existing .venv && uv pip install --python .venv/bin/python -e .
+   Fallback: python3 -m venv .venv && .venv/bin/pip install -e .
+3. Run .venv/bin/evil-pinggy --diagnose and show me the JSON. Do not continue if "ok" is false.
+4. Register an MCP server named "evil-pinggy" in <Claude Code | opencode | Claude Desktop | Cursor | VS Code>, using the absolute path to .venv/bin/evil-pinggy and EVIL_PINGGY_STATE_DIR set to a private directory (mode 0700). Follow the client's documented config format, do not edit unrelated settings, reload the client if needed, and confirm the server appears in its MCP list.
+5. Ask me whether I want the hardening profile (PINGGY_MCP_TRANSCRIPTS=off, PINGGY_MCP_AUDIT_COMMAND_MODE=hash, token files) before applying it.
+
+Do not open tunnels or run any offensive action. Report every file changed and include the --diagnose output.
+```
 
 ---
 
 ## Table of contents
 
-- [Why red teamers use it](#why-red-teamers-use-it)
-- [Free-tier zero-downtime auto-renewal](#free-tier-zero-downtime-auto-renewal)
-- [Quick start](#quick-start)
+- [Install](#install)
+- [What it does](#what-it-does)
+- [Free-tier auto-renewal](#free-tier-auto-renewal)
 - [Register the MCP server](#register-the-mcp-server)
-- [60-second tour](#sixty-second-tour)
+- [Quick tour](#quick-tour)
 - [Tool reference](#tool-reference)
 - [Payload catalog](#payload-catalog)
 - [Transports and encryption](#transports-and-encryption)
@@ -48,60 +103,42 @@ Built and maintained by **Veyronn Technologie**.
 - [Development](#development)
 - [Documentation](#documentation)
 
-## Why red teamers use it
+## What it does
 
-- **Free-tier shells that never die.** Before Pinggy's expiry notice, `auto_renew` opens a
-  **second tunnel** to the same listener, pushes the new endpoint to the target through a
-  persistent Python3 **keeper** daemon, switches the live shell over, restores the working
-  directory and retires the old tunnel. No payload re-delivery, no dropped engagement — works with
-  the anonymous free tier, not just Pro.
-- **Tunnels that never give up without you.** `auto_reconnect` retries forever (transient spawn
-  failures included) with 1s → 30s backoff and SSH keepalive; manual `tunnel_renew` /
-  `reverse_shell_renew` force a fresh epoch; Pro token channels renew the stable reserved endpoint
-  in place. Only `tunnel_stop`, `reverse_shell_stop` or `ops_teardown` end a tunnel.
-- **Session auto-resume.** If a session closed and exactly one reconnected target is alive on the
-  same channel, `shell_execute`, `shell_run_script`, `shell_send_raw`, `shell_upload` and
-  `shell_download` continue there automatically and report `resumed_from`.
-- **Self-healing payloads.** 44 payload variants across POSIX, Windows, TCP and TLS — including
+- **Free-tier renewal without re-delivery.** Before Pinggy's expiry notice, `auto_renew` opens a
+  replacement tunnel to the same listener, pushes the new endpoint to a persistent Python3 keeper
+  on the target, waits for the new session, restores the working directory and retires the old
+  tunnel. Pro token channels renew the stable reserved endpoint in place.
+- **Tunnel supervision and session resume.** `auto_reconnect` retries indefinitely with 1s → 30s
+  backoff; `tunnel_renew` and `reverse_shell_renew` force a fresh epoch; if a session closed and
+  exactly one reconnected target is alive on the channel, session tools continue there and report
+  `resumed_from`.
+- **Self-healing payloads.** 44 validated variants across POSIX, Windows, TCP and TLS, including
   `*_reconnect` loops for bash, nc/ncat/busybox/telnet, socat, python, node, openssl and
   PowerShell.
-- **Reverse SOCKS5h pivot in one call.** `pivot_start` spins a loopback SOCKS5h proxy, opens a
-  second Pinggy tunnel (TCP or TLS) and detaches a token-authenticated Python3 relay on the target.
-  Route `nmap`, `nuclei`, `curl`, `ffuf` or anything else through `socks5h://127.0.0.1:<port>` with
-  DNS resolved on the target. Lanes reconnect by themselves.
-- **Network-level reconnaissance.** `shell_network_info` parses interfaces/CIDRs, routes, default
-  gateways, DNS servers, `/etc/hosts`, ARP neighbors, listening sockets and suggests scan targets.
-  `shell_port_scan` adds service labels, banners (passive + HTTP HEAD elicitation) and `hosts_up`.
-  `shell_dns_resolve` and `shell_http_probe` cover internal DNS and web services.
-- **AI-ready post-exploitation.** `shell_survey` returns structured host sections plus heuristic
-  signals (`sudo_nopasswd`, `docker`, `suid_binaries`, …). `finding_add`, `finding_list` and
-  `report_generate` turn validated issues into an engagement report with channels, sessions, loot
-  and audit summary.
-- **OPSEC built in.** `opsec_check` grades permissions, audit keying, command logging mode,
-  transcripts, HTTP auth/exposure, token handling, UID, channel renewal and tunnel health — with
-  concrete recommendations. Supports token files, HMAC-keyed audit chains, hash-only command
-  logging and disabling raw transcripts.
-- **Marker-delimited execution.** `shell_execute` appends a random marker and waits for it, so
-  output and exit codes stay clean even on a dumb `sh` with no TTY. `shell_run_script` runs
-  multi-line POSIX, PowerShell or cmd scripts through an encoded single-line wrapper.
-- **Durable session buffer.** 48 MiB ring buffer per session with absolute offsets; poll with
-  `shell_read` or long-poll with `wait_seconds` for background jobs.
-- **Validated file movement & one-shot staging.** Binary-safe base64 transfers with remote size
-  checks, SHA-256 and atomic `0600` writes; `stage_file_start` serves one payload behind a 192-bit
-  unguessable HTTPS path with `max_downloads=1`.
-- **Tamper-evident audit trail.** Every tunnel, renewal, migration, command, transfer, pivot, recon
-  run, staged download and finding goes into a hash-chained `audit.jsonl` (optionally HMAC-SHA256
-  keyed); `audit_verify` recomputes the chain.
-- **Agent-native MCP surface.** 44 tools with titles and safety annotations (`readOnlyHint`,
-  `destructiveHint`, `idempotentHint`, `openWorldHint`).
-- **Sidecar ready.** Streamable HTTP with optional bearer token (env or file), DNS-rebinding
-  protection, `/healthz`, non-root read-only Docker image and hardened compose file.
+- **Network reconnaissance.** `shell_network_info` parses interfaces, routes, DNS, ARP neighbors and
+  listening sockets; `shell_port_scan` adds service labels, banners and `hosts_up`;
+  `shell_dns_resolve` and `shell_http_probe` cover internal DNS and HTTP(S) services.
+- **Reverse SOCKS5h pivot.** `pivot_start` binds a loopback SOCKS5h proxy, opens a second Pinggy
+  tunnel (TCP or TLS) and deploys a token-authenticated Python3 relay on the target. Route Nmap,
+  Nuclei, curl or ffuf through `socks5h://127.0.0.1:<port>` with DNS resolved on the target.
+- **Structured post-exploitation.** `shell_survey`, `shell_network_info`, `finding_add` and
+  `report_generate` return data an agent can act on and a Markdown report with channels, sessions,
+  loot and audit summary.
+- **Marker-delimited execution and validated transfers.** `shell_execute`/`shell_run_script`
+  return delimited output and exit codes even on a non-TTY `sh`; uploads and downloads are
+  base64-validated, size-checked, SHA-256 reported and written atomically with mode `0600`.
+- **Auditable by default.** Every privileged action — renewals, migrations, commands, transfers,
+  pivots, recon runs, findings — is appended to a hash-chained audit log (HMAC-SHA256 optional) and
+  checked by `audit_verify`; `opsec_check` grades local posture with concrete recommendations.
+- **Deployable.** 44 tools with titles and safety annotations, stdio and Streamable HTTP with
+  optional bearer token, loopback-only listeners, a non-root read-only Docker image and hardened
+  compose file.
 
-## Free-tier zero-downtime auto-renewal
+## Free-tier auto-renewal
 
 Free Pinggy tunnels expire after ~60 minutes and rotate their public host:port whenever the SSH
-epoch changes. Evil Pinggy solves this for channel shells with a **channel-level migration
-supervisor**:
+epoch changes. For channel shells, Evil Pinggy uses a **channel-level migration supervisor**:
 
 ```text
                  before expiry (renew_before_seconds, default 120s)
@@ -120,9 +157,9 @@ supervisor**:
 - **Keeper daemon** (`/tmp/.pgxkeeper_<channel>.py` + `.json` + `.pid` on the target): a small
   Python3 loop that reads `{host, port, tls}` from its config file, connects (TLS with an
   unverified context when needed), runs `/bin/sh` with pipe pumps, and watches the config file's
-  SHA-256. When the config changes, it closes the old shell and reconnects to the new endpoint —
-  one persistent process across every renewal (no loop accumulation).
-- **No live sessions:** the channel simply swaps to a new tunnel and fresh payloads.
+  SHA-256. When the config changes, it closes the old shell and reconnects to the new endpoint.
+  One keeper process stays on the target across renewals instead of one loop per rotation.
+- **No live sessions:** the channel swaps to a new tunnel and returns fresh payloads.
 - **Pro token channels** (`renewal_mode: "tunnel"`): renew the stable reserved endpoint in place
   instead of opening a second tunnel. `*_reconnect` payloads come back on their own; a keeper is
   not launched automatically.
@@ -140,48 +177,6 @@ supervisor**:
   `channel_id` is embedded in the process command line for easy targeting.
 
 Details, failure modes and Pro behavior: [docs/resilience.md](docs/resilience.md).
-
-## Quick start
-
-**Requirements:** Python 3.10+, OpenSSH client (`ssh`), OpenSSL (for TLS transport). Linux is the
-primary platform; macOS works for POSIX-target workflows; Windows works for the MCP server itself
-when `ssh` is on `PATH`.
-
-```bash
-git clone https://github.com/Veyronn-AI/evil-pinggy.git
-cd evil-pinggy
-
-# with uv (recommended)
-uv venv --allow-existing .venv
-uv pip install --python .venv/bin/python -e .
-
-# or with pip
-python3 -m venv .venv
-.venv/bin/pip install -e .
-
-# verify prerequisites, outbound Pinggy reachability and state paths
-.venv/bin/evil-pinggy --diagnose
-```
-
-`--diagnose` prints JSON and exits `0` when healthy, `1` when degraded:
-
-```json
-{
-  "ok": true,
-  "version": "2.0.0",
-  "server_name": "evil-pinggy",
-  "ssh_path": "/usr/bin/ssh",
-  "openssl_path": "/usr/bin/openssl",
-  "outbound_pinggy_443": true,
-  "state_writable": true,
-  "default_token_configured": false,
-  "transcripts_enabled": true
-}
-```
-
-Both `evil-pinggy` and the legacy alias `pinggy-redteam-mcp` point to the same entry point; the
-module runs via `python -m evil_pinggy`. Export `EVIL_PINGGY_STATE_DIR` (or legacy
-`PINGGY_MCP_STATE_DIR`) to relocate state.
 
 ## Register the MCP server
 
@@ -255,7 +250,7 @@ point the client at `http://HOST:8799/mcp`:
 }
 ```
 
-## Sixty-second tour
+## Quick tour
 
 ```text
 1. reverse_shell_start(transport="tls")
@@ -734,13 +729,11 @@ src/evil_pinggy/
 
 ## License
 
-[MIT](LICENSE) © 2026 Veyronn Technologie.
+[MIT](LICENSE) © 2026 Veyronn Tecnologia LTDA.
 
 ---
 
 <p align="center">
-  <sub><strong>Evil Pinggy</strong> is built and maintained by <strong>Veyronn Technologie</strong>.<br>
+  <sub>Built and maintained by <a href="https://veyronn.com.br"><strong>Veyronn</strong></a> — human-led pentesting, accelerated by AI. <em>Veja primeiro.</em><br>
   Use only on systems you own or are explicitly authorized to test.</sub>
 </p>
-
-`#evil-pinggy` `#red-team` `#mcp` `#reverse-shell` `#pinggy` `#socks5-pivot` `#post-exploitation` `#port-scanner` `#network-recon` `#c2` `#ai-agents` `#penetration-testing`

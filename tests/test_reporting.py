@@ -96,7 +96,7 @@ def test_build_report_contains_all_sections() -> None:
     assert "`tool.elf` | 4096" in markdown
     assert "Audit chain:** intact" in markdown
     assert "`shell_execute` | 5" in markdown
-    assert "Veyronn Technologie" in markdown
+    assert "Veyronn" in markdown
 
 
 def test_build_report_marks_broken_audit_and_empty_state() -> None:

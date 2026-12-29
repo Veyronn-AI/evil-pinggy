@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 LABEL org.opencontainers.image.title="evil-pinggy" \
       org.opencontainers.image.description="Evil Pinggy: MCP server for self-healing Pinggy tunnels, reverse shells, SOCKS5 pivots, recon and reporting" \
-      org.opencontainers.image.authors="Veyronn Technologie" \
+      org.opencontainers.image.authors="Veyronn" \
       org.opencontainers.image.licenses="MIT"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

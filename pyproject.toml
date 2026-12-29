@@ -9,7 +9,7 @@ description = "Evil Pinggy: MCP server giving AI red-team agents self-healing Pi
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Veyronn Technologie" }]
+authors = [{ name = "Veyronn Tecnologia LTDA" }]
 keywords = [
   "evil-pinggy",
   "mcp",
